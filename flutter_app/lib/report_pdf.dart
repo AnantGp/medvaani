@@ -10,7 +10,7 @@ Future<Uint8List> buildReportPdf(Map<String, dynamic> data, String lang) async {
   final copy = ReportExportStrings(lang);
   data = reportExportData(data, lang);
   final blocks = (data['export_blocks'] as List).cast<Map<String, String>>();
-  final pdf = pw.Document(title: copy.text('title'), author: 'Medivaanii');
+  final pdf = pw.Document(title: copy.text('title'), author: 'MedVaani');
   final regular =
       pw.Font.ttf(await rootBundle.load('assets/fonts/NotoSans-Regular.ttf'));
   final bold =
@@ -148,12 +148,12 @@ class _PdfText {
       RegExp(r'[\u0900-\u097F]').hasMatch(value);
 
   static Future<void> _loadFonts() => _fonts ??= () async {
-        final devanagari = FontLoader('MedivaaniiPdfDevanagari')
+        final devanagari = FontLoader('MedVaaniPdfDevanagari')
           ..addFont(
               rootBundle.load('assets/fonts/NotoSansDevanagari-Regular.ttf'))
           ..addFont(
               rootBundle.load('assets/fonts/NotoSansDevanagari-Bold.ttf'));
-        final latin = FontLoader('MedivaaniiPdfLatin')
+        final latin = FontLoader('MedVaaniPdfLatin')
           ..addFont(rootBundle.load('assets/fonts/NotoSans-Regular.ttf'))
           ..addFont(rootBundle.load('assets/fonts/NotoSans-Bold.ttf'));
         await Future.wait([devanagari.load(), latin.load()]);
@@ -167,7 +167,7 @@ class _PdfText {
     final color = style.color ?? PdfColors.black;
     final paragraph = (ui.ParagraphBuilder(ui.ParagraphStyle(
       textDirection: ui.TextDirection.ltr,
-      fontFamily: 'MedivaaniiPdfDevanagari',
+      fontFamily: 'MedVaaniPdfDevanagari',
       fontSize: fontSize,
       fontWeight: bold ? ui.FontWeight.w700 : ui.FontWeight.w400,
       height: 1.35,
@@ -175,8 +175,8 @@ class _PdfText {
           ..pushStyle(ui.TextStyle(
             color: ui.Color.fromARGB(255, (color.red * 255).round(),
                 (color.green * 255).round(), (color.blue * 255).round()),
-            fontFamily: 'MedivaaniiPdfDevanagari',
-            fontFamilyFallback: const ['MedivaaniiPdfLatin', 'NotoSansSC'],
+            fontFamily: 'MedVaaniPdfDevanagari',
+            fontFamilyFallback: const ['MedVaaniPdfLatin', 'NotoSansSC'],
             fontSize: fontSize,
             fontWeight: bold ? ui.FontWeight.w700 : ui.FontWeight.w400,
             height: 1.35,

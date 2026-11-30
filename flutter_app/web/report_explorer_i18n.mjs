@@ -2,7 +2,7 @@
 // are supplied as parameters and are never translated or reformatted here.
 export const viewerMessages = {
   en: {
-    title: 'Medivaanii · Report explorer', explorerAria: 'Interactive report explorer',
+    title: 'MedVaani · Report explorer', explorerAria: 'Interactive report explorer',
     introTitle: 'Understand it at the source.', introBody: 'Tap a number in your report. See its source and what the test measures.', unchanged: 'Original stays unchanged',
     originalReport: 'Original report', previousPage: 'Previous page', reportPage: 'Report page', nextPage: 'Next page', zoomOut: 'Zoom out', fitReport: 'Fit report to width', zoomFit: '{percent}% · Fit', zoomIn: 'Zoom in',
     showHighlights: 'Show all result highlights', loadingOriginal: 'Loading your original report…', scrollOriginal: 'Scrollable original document', originalPage: 'Original report page', originalPhoto: 'Original uploaded report photo', interactiveLines: 'Interactive source lines',
@@ -35,7 +35,7 @@ export const viewerMessages = {
     cholesterolMeasures: 'A lipid panel measures cholesterol and other fats in the blood.', cholesterolContext: 'A doctor considers the different lipid measurements with other factors affecting heart health.', cholesterolQuestion: 'How do the different lipid results fit together in my situation?'
   },
   hi: {
-    title: 'Medivaanii · रिपोर्ट एक्सप्लोरर', explorerAria: 'इंटरैक्टिव रिपोर्ट एक्सप्लोरर',
+    title: 'MedVaani · रिपोर्ट एक्सप्लोरर', explorerAria: 'इंटरैक्टिव रिपोर्ट एक्सप्लोरर',
     introTitle: 'मूल रिपोर्ट से समझें।', introBody: 'अपनी रिपोर्ट में किसी संख्या पर टैप करें। उसका स्रोत और जाँच क्या मापती है, देखें।', unchanged: 'मूल रिपोर्ट अपरिवर्तित रहती है',
     originalReport: 'मूल रिपोर्ट', previousPage: 'पिछला पृष्ठ', reportPage: 'रिपोर्ट का पृष्ठ', nextPage: 'अगला पृष्ठ', zoomOut: 'छोटा करें', fitReport: 'रिपोर्ट को चौड़ाई में समायोजित करें', zoomFit: '{percent}% · फ़िट', zoomIn: 'बड़ा करें',
     showHighlights: 'सभी परिणामों के हाइलाइट दिखाएँ', loadingOriginal: 'आपकी मूल रिपोर्ट लोड हो रही है…', scrollOriginal: 'स्क्रॉल करने योग्य मूल दस्तावेज़', originalPage: 'मूल रिपोर्ट का पृष्ठ', originalPhoto: 'अपलोड की गई मूल रिपोर्ट की फ़ोटो', interactiveLines: 'चुनने योग्य स्रोत पंक्तियाँ',
@@ -68,7 +68,7 @@ export const viewerMessages = {
     cholesterolMeasures: 'लिपिड पैनल रक्त में कोलेस्ट्रॉल और अन्य वसा को मापता है।', cholesterolContext: 'डॉक्टर अलग-अलग लिपिड मापों को हृदय स्वास्थ्य को प्रभावित करने वाले अन्य कारकों के साथ देखते हैं।', cholesterolQuestion: 'मेरी स्थिति में अलग-अलग लिपिड परिणाम आपस में कैसे जुड़े हैं?'
   },
   es: {
-    title: 'Medivaanii · Explorador de informes', explorerAria: 'Explorador interactivo de informes',
+    title: 'MedVaani · Explorador de informes', explorerAria: 'Explorador interactivo de informes',
     introTitle: 'Comprenda el informe desde su origen.', introBody: 'Toque un número de su informe. Vea su fuente y qué mide la prueba.', unchanged: 'El original permanece sin cambios',
     originalReport: 'Informe original', previousPage: 'Página anterior', reportPage: 'Página del informe', nextPage: 'Página siguiente', zoomOut: 'Alejar', fitReport: 'Ajustar el informe al ancho', zoomFit: '{percent}% · Ajustar', zoomIn: 'Acercar',
     showHighlights: 'Mostrar todos los resultados resaltados', loadingOriginal: 'Cargando su informe original…', scrollOriginal: 'Documento original desplazable', originalPage: 'Página del informe original', originalPhoto: 'Foto original del informe subido', interactiveLines: 'Líneas de la fuente interactivas',
@@ -101,7 +101,7 @@ export const viewerMessages = {
     cholesterolMeasures: 'Un perfil lipídico mide el colesterol y otras grasas en la sangre.', cholesterolContext: 'El médico considera las distintas mediciones de lípidos junto con otros factores que afectan la salud del corazón.', cholesterolQuestion: '¿Cómo se relacionan entre sí los distintos resultados de lípidos en mi caso?'
   },
   zh: {
-    title: 'Medivaanii · 报告查看器', explorerAria: '交互式报告查看器',
+    title: 'MedVaani · 报告查看器', explorerAria: '交互式报告查看器',
     introTitle: '从原始报告了解结果。', introBody: '点击报告中的数值，查看其来源以及这项检查测量的内容。', unchanged: '原始报告保持不变',
     originalReport: '原始报告', previousPage: '上一页', reportPage: '报告页码', nextPage: '下一页', zoomOut: '缩小', fitReport: '将报告适应宽度', zoomFit: '{percent}% · 适合宽度', zoomIn: '放大',
     showHighlights: '显示所有结果高亮', loadingOriginal: '正在加载您的原始报告…', scrollOriginal: '可滚动的原始文档', originalPage: '原始报告页面', originalPhoto: '上传的原始报告照片', interactiveLines: '可交互的原文行',

@@ -17,7 +17,7 @@ void main() {
     final bytes = await buildReportPdf(data, language);
     expect(bytes.length, greaterThan(1000));
     final target = output.isEmpty
-        ? '${Directory.systemTemp.path}/Medivaanii-export-check.pdf'
+        ? '${Directory.systemTemp.path}/MedVaani-export-check.pdf'
         : output;
     await File(target).writeAsBytes(bytes);
   });

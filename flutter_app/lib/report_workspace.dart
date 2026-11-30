@@ -877,7 +877,7 @@ class _ReportWorkspaceState extends State<ReportWorkspace> {
           padding: const EdgeInsets.fromLTRB(22, 14, 22, 18),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(
-                _t('Status labels repeat the flag printed on your report. Medivaanii never decides on its own whether a result is normal.'),
+                _t('Status labels repeat the flag printed on your report. MedVaani never decides on its own whether a result is normal.'),
                 style: const TextStyle(
                     fontSize: 13, height: 1.5, color: ReportPalette.muted)),
             const SizedBox(height: 14),
@@ -1362,7 +1362,7 @@ class _ReportWorkspaceState extends State<ReportWorkspace> {
                   style: serifStyle(wide ? 52 : 34, height: 1.1))),
           const SizedBox(height: 20),
           Text(
-              _t('Upload a printed lab report. Medivaanii reads each value, shows you exactly where it came from, and answers your questions out loud — in English, Hindi, Spanish or Mandarin.'),
+              _t('Upload a printed lab report. MedVaani reads each value, shows you exactly where it came from, and answers your questions out loud — in English, Hindi, Spanish or Mandarin.'),
               style: const TextStyle(
                   fontSize: 18, height: 1.6, color: ReportPalette.body)),
           const SizedBox(height: 28),
@@ -1620,7 +1620,7 @@ class _ReportWorkspaceState extends State<ReportWorkspace> {
                           runSpacing: 8,
                           children: [
                             Text(
-                                _t('Medivaanii · a research prototype by ArogyaPandit'),
+                                _t('MedVaani · a research prototype by ArogyaPandit'),
                                 style: const TextStyle(
                                     fontSize: 14, color: ReportPalette.muted)),
                             Text(
@@ -1654,7 +1654,7 @@ class _ReportWorkspaceState extends State<ReportWorkspace> {
               child: demoFrame(
                   key: ValueKey('demo-$code-$phone'),
                   src: 'demo/index.html?lang=$code',
-                  title: _t('Animated example of Medivaanii')),
+                  title: _t('Animated example of MedVaani')),
             ),
           ),
         ),
@@ -1738,7 +1738,7 @@ class _ReportWorkspaceState extends State<ReportWorkspace> {
           ]),
         );
     final does = list(Icons.check_rounded, ReportPalette.sage,
-        'What Medivaanii does', [
+        'What MedVaani does', [
       'Explains the values printed on your report in plain words',
       'Uses only the flags and ranges the lab printed — it doesn’t invent its own',
       'Shows where every number and answer came from',
@@ -2062,10 +2062,10 @@ class _ReportWorkspaceState extends State<ReportWorkspace> {
                               children: [
                                 Text(
                                     _copy(
-                                        'Medivaanii explains the words and numbers in medical reports. It is an educational aid, not a diagnosis. Discuss results and medication with your doctor.',
-                                        'Medivaanii मेडिकल रिपोर्ट के शब्द और नंबर समझाता है। यह जानकारी देने में मदद है, निदान नहीं। नतीजों और दवाओं पर डॉक्टर से बात करें।',
-                                        'Medivaanii explica las palabras y cifras de informes médicos. Es una ayuda educativa, no un diagnóstico. Consulta los resultados y medicamentos con tu médico.',
-                                        'Medivaanii解释医疗报告中的词语和数值，是教育辅助工具，不提供诊断。请与医生讨论结果及用药。'),
+                                        'MedVaani explains the words and numbers in medical reports. It is an educational aid, not a diagnosis. Discuss results and medication with your doctor.',
+                                        'MedVaani मेडिकल रिपोर्ट के शब्द और नंबर समझाता है। यह जानकारी देने में मदद है, निदान नहीं। नतीजों और दवाओं पर डॉक्टर से बात करें।',
+                                        'MedVaani explica las palabras y cifras de informes médicos. Es una ayuda educativa, no un diagnóstico. Consulta los resultados y medicamentos con tu médico.',
+                                        'MedVaani解释医疗报告中的词语和数值，是教育辅助工具，不提供诊断。请与医生讨论结果及用药。'),
                                     style: const TextStyle(
                                         fontSize: 14,
                                         height: 1.7,
@@ -2092,7 +2092,7 @@ class _ReportWorkspaceState extends State<ReportWorkspace> {
                                         height: 1.7,
                                         color: ReportPalette.muted)),
                                 const SizedBox(height: 16),
-                                const Text('Medivaanii · v1.0.0 · MVP',
+                                const Text('MedVaani · v1.0.0 · MVP',
                                     style: TextStyle(
                                         fontSize: 12,
                                         color: ReportPalette.muted)),
@@ -2224,10 +2224,10 @@ class _Brand extends StatelessWidget {
             child: Image.asset('assets/images/medvaani_logo.png',
                 width: 38,
                 height: 38,
-                semanticLabel: AppStrings(language).t('Medivaanii logo'))),
+                semanticLabel: AppStrings(language).t('MedVaani logo'))),
         const SizedBox(width: 10),
         Flexible(
-            child: Text('Medivaanii',
+            child: Text('MedVaani',
                 style: serifStyle(22, weight: FontWeight.w600)))
       ]);
 }

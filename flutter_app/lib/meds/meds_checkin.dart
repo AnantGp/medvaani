@@ -511,7 +511,7 @@ class _CheckInSheetState extends State<CheckInSheet> {
         const SizedBox(height: 16),
         _answer(_t(action), icon, act, primary: true),
         Text(
-            _t('Medivaanii only follows the instructions your doctor set. It never changes a dose.'),
+            _t('MedVaani only follows the instructions your doctor set. It never changes a dose.'),
             style: const TextStyle(fontSize: 13, color: ReportPalette.muted)),
       ];
     }

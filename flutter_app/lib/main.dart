@@ -46,7 +46,7 @@ class MedicalCDSSApp extends StatelessWidget {
     return ValueListenableBuilder<Locale>(
       valueListenable: _appLocale,
       builder: (context, locale, child) => MaterialApp(
-        title: 'Medivaanii',
+        title: 'MedVaani',
         debugShowCheckedModeBanner: false,
         theme: medivaaniiTheme(),
         locale: locale,

@@ -50,7 +50,7 @@ class AppStrings {
       : t('Reading your report…');
   static const Map<String, List<String>> _translations = {
     "Example: tapping HbA1c on a sample report shows its result card, and the answer is read aloud.": ["उदाहरण: नमूना रिपोर्ट में HbA1c पर टैप करने से उसका नतीजा कार्ड खुलता है और जवाब बोलकर सुनाया जाता है।", "Ejemplo: al tocar HbA1c en un informe de ejemplo se abre su tarjeta de resultado y la respuesta se lee en voz alta.", "示例：在示例报告中点按 HbA1c，会打开它的结果卡片，并朗读回答。"],
-    "Animated example of Medivaanii": ["Medivaanii का चलता हुआ उदाहरण", "Ejemplo animado de Medivaanii", "Medivaanii 动画示例"],
+    "Animated example of MedVaani": ["MedVaani का चलता हुआ उदाहरण", "Ejemplo animado de MedVaani", "MedVaani 动画示例"],
     "1 hour": ["1 घंटे", "1 hora", "1 小时"],
     "After eating": ["खाने के बाद", "Después de comer", "饭后"],
     "After {meal}": ["{meal} के बाद", "Después de comer ({meal})", "{meal}后"],
@@ -139,10 +139,10 @@ class AppStrings {
       "用自己的语言读懂报告。"
     ],
     "App language": ["ऐप की भाषा", "Idioma de la aplicación", "应用语言"],
-    "Medivaanii logo": [
-      "Medivaanii का लोगो",
-      "Logotipo de Medivaanii",
-      "Medivaanii标志"
+    "MedVaani logo": [
+      "MedVaani का लोगो",
+      "Logotipo de MedVaani",
+      "MedVaani标志"
     ],
     "Your report": ["आपकी रिपोर्ट", "Tu informe", "你的报告"],
     "Your uploaded report": [
@@ -741,10 +741,10 @@ class AppStrings {
       "Entiende tu informe. Luego coméntalo con tu médico.",
       "先读懂您的报告，再与医生详细沟通。"
     ],
-    "Upload a printed lab report. Medivaanii reads each value, shows you exactly where it came from, and answers your questions out loud — in English, Hindi, Spanish or Mandarin.": [
-      "छपी हुई लैब रिपोर्ट अपलोड करें। Medivaanii हर नतीजा पढ़ता है, दिखाता है कि वह रिपोर्ट में कहाँ लिखा है, और आपके सवालों का जवाब बोलकर देता है — अंग्रेज़ी, हिन्दी, स्पेनिश या मंदारिन में।",
-      "Sube un informe de laboratorio impreso. Medivaanii lee cada valor, te muestra exactamente de dónde viene y responde a tus preguntas en voz alta, en inglés, hindi, español o mandarín.",
-      "上传一份打印的化验报告。Medivaanii会读取每个数值，标出它在报告中的位置，并用英语、印地语、西班牙语或普通话语音回答您的问题。"
+    "Upload a printed lab report. MedVaani reads each value, shows you exactly where it came from, and answers your questions out loud — in English, Hindi, Spanish or Mandarin.": [
+      "छपी हुई लैब रिपोर्ट अपलोड करें। MedVaani हर नतीजा पढ़ता है, दिखाता है कि वह रिपोर्ट में कहाँ लिखा है, और आपके सवालों का जवाब बोलकर देता है — अंग्रेज़ी, हिन्दी, स्पेनिश या मंदारिन में।",
+      "Sube un informe de laboratorio impreso. MedVaani lee cada valor, te muestra exactamente de dónde viene y responde a tus preguntas en voz alta, en inglés, hindi, español o mandarín.",
+      "上传一份打印的化验报告。MedVaani会读取每个数值，标出它在报告中的位置，并用英语、印地语、西班牙语或普通话语音回答您的问题。"
     ],
     "Explain it to me in": [
       "मुझे इस भाषा में समझाएं",
@@ -816,10 +816,10 @@ class AppStrings {
       "Con honestidad: qué es esto",
       "坦诚说明：这是什么"
     ],
-    "What Medivaanii does": [
-      "Medivaanii क्या करता है",
-      "Qué hace Medivaanii",
-      "Medivaanii能做什么"
+    "What MedVaani does": [
+      "MedVaani क्या करता है",
+      "Qué hace MedVaani",
+      "MedVaani能做什么"
     ],
     "What it won’t do": [
       "यह क्या नहीं करेगा",
@@ -871,10 +871,10 @@ class AppStrings {
       "Adónde van tus datos: el texto del informe y tus preguntas se envían a un servicio de IA (Groq) para redactar las explicaciones; el texto de la respuesta va a un servicio de voz para leerlo en voz alta. Tu archivo original se queda en tu navegador.",
       "数据去向：报告文字和您的问题会发送给AI服务（Groq）生成讲解；回答文字会发送给语音服务朗读。原始文件保留在您的浏览器中。"
     ],
-    "Medivaanii · a research prototype by ArogyaPandit": [
-      "Medivaanii · ArogyaPandit का एक रिसर्च प्रोटोटाइप",
-      "Medivaanii · un prototipo de investigación de ArogyaPandit",
-      "Medivaanii · ArogyaPandit研究原型"
+    "MedVaani · a research prototype by ArogyaPandit": [
+      "MedVaani · ArogyaPandit का एक रिसर्च प्रोटोटाइप",
+      "MedVaani · un prototipo de investigación de ArogyaPandit",
+      "MedVaani · ArogyaPandit研究原型"
     ],
     "Not a medical device. Always confirm results with a clinician.": [
       "यह मेडिकल डिवाइस नहीं है। नतीजों की पुष्टि हमेशा डॉक्टर से करें।",
@@ -901,10 +901,10 @@ class AppStrings {
       "{count} resultados necesitan tu revisión. Usa el lápiz para corregir un valor o continúa si coinciden con tu informe.",
       "有{count}项结果需要您核对。可用铅笔图标更正数值；若与报告一致，请继续。"
     ],
-    "Status labels repeat the flag printed on your report. Medivaanii never decides on its own whether a result is normal.": [
-      "स्थिति के लेबल रिपोर्ट पर छपे निशान को ही दोहराते हैं। Medivaanii अपने आप तय नहीं करता कि नतीजा सामान्य है या नहीं।",
-      "Las etiquetas de estado repiten la marca impresa en tu informe. Medivaanii nunca decide por su cuenta si un resultado es normal.",
-      "状态标签仅重复报告上打印的标记，Medivaanii不会自行判断结果是否正常。"
+    "Status labels repeat the flag printed on your report. MedVaani never decides on its own whether a result is normal.": [
+      "स्थिति के लेबल रिपोर्ट पर छपे निशान को ही दोहराते हैं। MedVaani अपने आप तय नहीं करता कि नतीजा सामान्य है या नहीं।",
+      "Las etiquetas de estado repiten la marca impresa en tu informe. MedVaani nunca decide por su cuenta si un resultado es normal.",
+      "状态标签仅重复报告上打印的标记，MedVaani不会自行判断结果是否正常。"
     ],
     "Upload a different report": [
       "दूसरी रिपोर्ट अपलोड करें",
@@ -1176,10 +1176,10 @@ class AppStrings {
       "Anotarlo para mi médico",
       "记录下来告诉医生"
     ],
-    "Medivaanii only follows the instructions your doctor set. It never changes a dose.": [
-      "Medivaanii केवल आपके डॉक्टर के निर्देशों का पालन करता है। यह कभी खुराक नहीं बदलता।",
-      "Medivaanii solo sigue las indicaciones de tu médico. Nunca cambia una dosis.",
-      "Medivaanii只遵循医生设定的说明，从不更改剂量。"
+    "MedVaani only follows the instructions your doctor set. It never changes a dose.": [
+      "MedVaani केवल आपके डॉक्टर के निर्देशों का पालन करता है। यह कभी खुराक नहीं बदलता।",
+      "MedVaani solo sigue las indicaciones de tu médico. Nunca cambia una dosis.",
+      "MedVaani只遵循医生设定的说明，从不更改剂量。"
     ],
     "Good timing. Take it now.": [
       "सही समय है। अभी लें।",
