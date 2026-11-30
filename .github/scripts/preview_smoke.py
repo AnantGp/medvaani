@@ -70,7 +70,7 @@ def upload(name, pdf):
 
 note('target', base)
 page = requests.get(base + '/', timeout=60)
-if page.status_code == 200 and 'Medivaanii' in page.text:
+if page.status_code == 200 and 'MedVaani' in page.text:
     note('page', 'index.html served')
 else:
     fail('page', f'HTTP {page.status_code}')
