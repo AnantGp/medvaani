@@ -2221,7 +2221,7 @@ class _Brand extends StatelessWidget {
       Row(mainAxisSize: MainAxisSize.min, children: [
         ClipRRect(
             borderRadius: BorderRadius.circular(9),
-            child: Image.asset('assets/images/arogya_pandit_logo.png',
+            child: Image.asset('assets/images/medvaani_logo.png',
                 width: 38,
                 height: 38,
                 semanticLabel: AppStrings(language).t('Medivaanii logo'))),
