@@ -1,4 +1,4 @@
-# Medivaanii
+# MedVaani
 
 > **Research prototype:** Use synthetic or otherwise authorised, non-identifiable sample data only. Do not upload real patient records or personal health information. This MVP uses external services, is not clinically validated and is not intended for diagnosis or treatment.
 

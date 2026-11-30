@@ -1,4 +1,4 @@
-# Deploy Medivaanii on Vercel
+# Deploy MedVaani on Vercel
 
 ## Current setup
 
@@ -63,3 +63,19 @@ The anonymous local Groq smoke test passed four-language ASR, JSON explanation, 
 The public Vercel deployment passed health, PDF upload, all four neural voice mappings, exact sample number/unit and source citations, Repeat/Slower/Simpler, snapshot restoration with a previously unknown report ID, and a corrected Ferritin value. Three cloud-extracted photo rows and three scanned-PDF rows were marked for review. One scan request hit the Groq free quota; a later retry succeeded.
 
 Recorded public voice-turn times including ASR, explanation and TTS: Hindi 3.36 s; English 1.85 s; Spanish 1.46 s; Mandarin 1.57 s. These sample timings exclude browser upload/network overhead and are not guarantees for long reports or cold starts. Browser playback, Stop during speech and switching the PDF highlight from Ferritin to TSH were checked. Real human microphone quality, phone cameras and clinical accuracy across arbitrary reports still need user testing.
+
+## Accounts
+
+The optional account page is at `/account`. Configure a PostgreSQL connection
+as a sensitive `DATABASE_URL` in the Vercel environment that should enable
+sign-in and account creation. Use a separate PostgreSQL database for preview.
+On first use the account API creates the `medvaani_accounts`,
+`medvaani_sessions`, and `medvaani_auth_attempts` tables. The connection
+role needs permission to create these tables in its default schema.
+
+Account creation stores an email and a password hash. The account establishes
+a browser session. Reports and medication check-ins still use their existing
+browser storage. The account flow has no email verification or password reset.
+
+For local verification, use a disposable PostgreSQL database and run
+`MEDVAANI_ACCOUNT_TEST_DATABASE_URL=… PYTHONPATH=backend python -m pytest backend/test_accounts.py`.

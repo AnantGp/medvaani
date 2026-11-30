@@ -131,6 +131,7 @@ class AppStrings {
     "Upload": ["अपलोड", "Subir", "上传"],
     "Report": ["रिपोर्ट", "Informe", "报告"],
     "Settings": ["सेटिंग्स", "Configuración", "设置"],
+    "Account": ["खाता", "Cuenta", "账户"],
     "Upload report": ["रिपोर्ट जोड़ें", "Subir informe", "上传报告"],
     "Report workspace": ["रिपोर्ट समझें", "Tu informe", "报告工作区"],
     "Clarity, in your language.": [

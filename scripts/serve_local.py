@@ -44,6 +44,11 @@ class LocalApp(SimpleHTTPRequestHandler):
             return
         body = self.rfile.read(length) if length else None
         headers = {name: self.headers[name] for name in ('Content-Type', 'Accept') if name in self.headers}
+        local_auth = (self.path.startswith('/api/auth/') and
+                      urlsplit(self.api_origin).hostname in ('127.0.0.1', 'localhost'))
+        if local_auth:
+            headers.update({name: self.headers[name] for name in ('Host', 'Cookie', 'Origin')
+                            if name in self.headers})
         request = Request(self.api_origin + self.path[4:], data=body, headers=headers, method=self.command)
         try:
             response = urlopen(request, timeout=700)
@@ -57,6 +62,10 @@ class LocalApp(SimpleHTTPRequestHandler):
             self.send_response(response.status)
             self.send_header('Content-Type', response.headers.get('Content-Type', 'application/json'))
             self.send_header('Content-Length', str(len(data)))
+            if local_auth:
+                for name in ('Set-Cookie', 'Retry-After'):
+                    for value in response.headers.get_all(name, []):
+                        self.send_header(name, value)
             self.end_headers()
             self.wfile.write(data)
 

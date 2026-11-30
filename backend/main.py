@@ -40,6 +40,7 @@ from mvp_report_store import ReportState
 from voice_mvp import routes as voice_routes
 from report_snapshot import resolve_report
 from document_guard import require_medical_report, NonMedicalReportError
+from accounts import routes as account_routes
 IS_VERCEL = os.getenv('VERCEL') == '1'
 voice_state = ReportState('/tmp/medivaanii.db' if IS_VERCEL else os.path.join(os.path.dirname(__file__), '.local', 'voice_mvp.sqlite3'))
 sync_voice_report, voice_turn = voice_routes(voice_state)
@@ -685,6 +686,7 @@ async def synthesize_speech(request: Request):
 
 
 app = Starlette(debug=not IS_VERCEL, routes=[
+    *account_routes,
     Route("/", lambda request: JSONResponse({
         "message": "Medical CDSS API - Clinical Decision Support System",
         "version": "2.0.0",

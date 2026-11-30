@@ -1,10 +1,18 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Built into the Flutter web folder, so `flutter build web` copies it to /demo/.
-export default defineConfig({
-  base: './',
-  plugins: [react()],
-  build: { target: 'es2022', outDir: '../flutter_app/web/demo', emptyOutDir: true },
-  resolve: { dedupe: ['react', 'react-dom'] },
+// Both pages are copied as static assets by Flutter's web build.
+export default defineConfig(({ mode }) => {
+  const account = mode === 'account'
+  return {
+    root: account ? 'account' : '.',
+    base: account ? '/account/' : './',
+    plugins: [react()],
+    build: {
+      target: 'es2022',
+      outDir: account ? '../../flutter_app/web/account' : '../flutter_app/web/demo',
+      emptyOutDir: true,
+    },
+    resolve: { dedupe: ['react', 'react-dom'] },
+  }
 })

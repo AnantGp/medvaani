@@ -1430,6 +1430,10 @@ class _HomePageState extends State<HomePage> {
         onEditMeasurement: _editExplorerResult,
         dragging: _dragging,
         sampleConsent: _sampleConsent,
+        onOpenAccount: () {
+          final language = AppStrings.languageCode(_selectedLanguage);
+          html.window.location.href = '/account?lang=$language';
+        },
         loadMeds: () => html.window.localStorage['medivaanii-meds-v1'],
         storeMeds: (value) {
           try {

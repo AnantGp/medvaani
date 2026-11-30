@@ -50,4 +50,5 @@ Thumbs.db
 
 # Built by scripts/build_vercel.sh from demo/
 flutter_app/web/demo/
+flutter_app/web/account/
 demo/node_modules/

@@ -259,7 +259,7 @@ export default function ReportDemo() {
             </section>
           </div>
         )
-        // On a phone column, Medivaanii is a phone app: the same story on
+        // On a phone column, MedVaani is a phone app: the same story on
         // the phone, not a desktop window squeezed to 326px.
         return layout === 'compact' ? (
           <Phone width={326} frame="pro" className="rd-phone">

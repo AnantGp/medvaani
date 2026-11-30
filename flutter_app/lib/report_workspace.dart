@@ -225,11 +225,13 @@ class ReportWorkspace extends StatefulWidget {
       this.dragging = false,
       this.sampleConsent = false,
       this.onSampleConsent,
+      this.onOpenAccount,
       this.loadMeds,
       this.storeMeds,
       this.activeSpeech});
   final bool sampleConsent;
   final ValueChanged<bool>? onSampleConsent;
+  final VoidCallback? onOpenAccount;
   final String? Function()? loadMeds;
   final void Function(String value)? storeMeds;
   final void Function(String id, bool speak)? onSelectMeasurement;
@@ -458,6 +460,7 @@ class _ReportWorkspaceState extends State<ReportWorkspace> {
                       for (final i in _nav) _navLink(i),
                       const Spacer(),
                       _languages(),
+                      _accountButton(),
                     ])))
             : MediaQuery.textScalerOf(context).scale(16) > 22
                 // Large text: give the name the full width instead of
@@ -467,14 +470,23 @@ class _ReportWorkspaceState extends State<ReportWorkspace> {
                     children: [
                         _Brand(language: widget.language),
                         const SizedBox(height: 10),
-                        _languageMenu(),
+                        Row(children: [_languageMenu(), _accountButton()]),
                       ])
                 : Row(children: [
                     Expanded(child: _Brand(language: widget.language)),
                     const SizedBox(width: 12),
                     _languageMenu(),
+                    _accountButton(),
                   ]),
       );
+
+  Widget _accountButton() => widget.onOpenAccount == null
+      ? const SizedBox.shrink()
+      : IconButton(
+          tooltip: _t('Account'),
+          onPressed: widget.onOpenAccount,
+          icon: const Icon(Icons.account_circle_outlined),
+        );
 
   /// One compact control on phones instead of a second row of four pills.
   Widget _languageMenu() {

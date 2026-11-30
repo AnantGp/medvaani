@@ -231,7 +231,7 @@ def extract_summary_results(pages, digest, diagnostics):
     reference_continuation = re.compile(r'^(?:[<>≤≥+\-]?\s*\d|(?:' + category_terms + r')\s*[:\-])', re.I)
     reference_label = re.compile(r'^Reference\s*(?:range|interval)\s*:\s*(.*)$', re.I)
     flag_label = re.compile(r'^(?:Report\s*flag\s*or\s*supplied[- ]range\s*comparison|(?:Report\s*)?flag)\s*:\s*(high|low|normal|abnormal|critical|H|L|N)\s*$', re.I)
-    furniture = re.compile(r'^(?:Medical Report Summary|Generated\s*by|Medivaanii.*(?:summary|Page)|Page\s*\d+\s*of\s*\d+)', re.I)
+    furniture = re.compile(r'^(?:Medical Report Summary|Generated\s*by|Med(?:i)?vaanii?.*(?:summary|Page)|Page\s*\d+\s*of\s*\d+)', re.I)
     rows, entries, context = [], [], 'unknown'
     page_context = {page['page']: _context(page.get('lines', [])) for page in pages}
     for page in pages:

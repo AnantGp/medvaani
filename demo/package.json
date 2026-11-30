@@ -1,11 +1,11 @@
 {
-  "name": "medivaanii-demo",
+  "name": "medvaani-web-pages",
   "private": true,
   "type": "module",
   "description": "The animated report demo on the upload page, built with the Stageshow kit (MIT, Benji Taylor).",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --mode account",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

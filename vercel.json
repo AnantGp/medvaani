@@ -13,6 +13,7 @@
   },
   "rewrites": [
     {"source": "/api/:path*", "destination": "/api/index.py"},
+    {"source": "/account", "destination": "/account/index.html"},
     {"source": "/((?!api/).*)", "destination": "/index.html"}
   ]
 }
