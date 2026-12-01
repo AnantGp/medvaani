@@ -126,6 +126,12 @@ class _HomePageState extends State<HomePage> {
   bool _isDownloadingPdf = false;
   String _selectedLanguage = 'English';
   bool _languagePreferenceSet = false;
+  String get _medsStorageKey {
+    const oldKey = 'medivaanii-meds-v1';
+    final account = html.document.documentElement?.dataset['medvaaniAccount'];
+    return account == null ? oldKey : '$oldKey:$account';
+  }
+
   AppStrings get _strings => AppStrings(_selectedLanguage);
   bool _ttsEnabled = true;
   List<dynamic> _availableVoices = [];
@@ -1434,10 +1440,10 @@ class _HomePageState extends State<HomePage> {
           final language = AppStrings.languageCode(_selectedLanguage);
           html.window.location.href = '/account?lang=$language';
         },
-        loadMeds: () => html.window.localStorage['medivaanii-meds-v1'],
+        loadMeds: () => html.window.localStorage[_medsStorageKey],
         storeMeds: (value) {
           try {
-            html.window.localStorage['medivaanii-meds-v1'] = value;
+            html.window.localStorage[_medsStorageKey] = value;
           } catch (_) {}
         },
         onSampleConsent: (value) {

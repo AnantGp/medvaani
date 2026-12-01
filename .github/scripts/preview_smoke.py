@@ -4,6 +4,7 @@ Results are printed as GitHub annotations so they are visible on the commit.
 """
 import io
 import json
+import os
 import sys
 import time
 
@@ -12,6 +13,7 @@ from reportlab.pdfgen import canvas
 
 base = sys.argv[1].rstrip('/')
 failures = []
+browser = requests.Session()
 
 
 def note(title, message):
@@ -48,7 +50,7 @@ def sample_pdf(header):
 
 
 def upload(name, pdf):
-    r = requests.post(f'{base}/api/upload', files={'file': (name, pdf, 'application/pdf')},
+    r = browser.post(f'{base}/api/upload', files={'file': (name, pdf, 'application/pdf')},
                       data={'language': 'English'}, timeout=300)
     data = r.json()
     if r.status_code != 200:
@@ -57,7 +59,7 @@ def upload(name, pdf):
     if data.get('job_id'):
         for _ in range(60):
             time.sleep(3)
-            job = requests.get(f'{base}/api/job/{data["job_id"]}', timeout=30).json()
+            job = browser.get(f'{base}/api/job/{data["job_id"]}', timeout=30).json()
             if job.get('status') == 'completed':
                 return job['result']
             if job.get('status') == 'failed':
@@ -69,17 +71,37 @@ def upload(name, pdf):
 
 
 note('target', base)
-page = requests.get(base + '/', timeout=60)
-if page.status_code == 200 and 'MedVaani' in page.text:
-    note('page', 'index.html served')
+page = browser.get(base + '/', allow_redirects=False, timeout=60)
+if page.status_code == 303 and page.headers.get('Location', '').endswith('/account?from=app'):
+    account_page = browser.get(base + '/account', timeout=60)
+    if account_page.ok and 'MedVaani' in account_page.text:
+        note('page', 'Signed-out visitors are sent to the account page')
+    else:
+        fail('account page', f'HTTP {account_page.status_code}')
 else:
-    fail('page', f'HTTP {page.status_code}')
+    fail('page', f'Expected an account redirect, received HTTP {page.status_code}')
+denied = browser.post(f'{base}/api/upload', timeout=60)
+if denied.status_code == 401 and denied.json().get('error') == 'sign_in_required':
+    note('guest access', 'Unauthenticated uploads are rejected')
+else:
+    fail('guest access', f'HTTP {denied.status_code}')
 
 health = requests.get(f'{base}/api/health', timeout=60)
 if health.ok and health.json().get('status') == 'healthy':
     note('api health', 'healthy')
 else:
     fail('api health', f'HTTP {health.status_code} {health.text[:200]}')
+
+email = os.environ.get('SMOKE_ACCOUNT_EMAIL')
+password = os.environ.get('SMOKE_ACCOUNT_PASSWORD')
+if not (email and password):
+    note('authenticated extraction', 'Skipped because the deployment has no configured smoke-test credentials')
+    sys.exit(1 if failures else 0)
+signin = browser.post(f'{base}/api/auth/signin', headers={'Origin': base},
+                      json={'email': email, 'password': password}, timeout=60)
+if not signin.ok:
+    fail('test account sign-in', f'HTTP {signin.status_code}')
+    sys.exit(1)
 
 for name, header in [('result-layout.pdf', ['Test', 'Result', 'Units', 'Reference Range', 'Flag']),
                      ('value-layout.pdf', ['Test Name', 'Value', 'Unit', 'Bio. Ref Interval', 'Flag'])]:
@@ -94,7 +116,7 @@ for name, header in [('result-layout.pdf', ['Test', 'Result', 'Units', 'Referenc
     else:
         fail(f'extract {name}', f"{quality.get('state')}: {len(rows)} rows: {summary}"[:900])
     if name == 'result-layout.pdf' and rows:
-        question = requests.post(f'{base}/api/report/question', json={
+        question = browser.post(f'{base}/api/report/question', json={
             'report': report, 'question': 'What is my ferritin value?', 'language': 'English'}, timeout=120)
         if question.ok:
             note('question', json.dumps(question.json())[:900])

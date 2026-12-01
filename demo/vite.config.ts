@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
     root: account ? 'account' : '.',
     base: account ? '/account/' : './',
     plugins: [react()],
+    server: { fs: { allow: [new URL('..', import.meta.url).pathname] } },
     build: {
       target: 'es2022',
       outDir: account ? '../../flutter_app/web/account' : '../flutter_app/web/demo',

@@ -52,3 +52,5 @@ Thumbs.db
 flutter_app/web/demo/
 flutter_app/web/account/
 demo/node_modules/
+
+/backend/app_entry.html

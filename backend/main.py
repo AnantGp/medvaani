@@ -78,7 +78,7 @@ async def upload_report(request: Request):
         if len(content) > MAX_UPLOAD_BYTES:
             return JSONResponse({"detail": "Choose a photo or PDF under 4 MB."}, status_code=413)
 
-        patient_id = form.get("patient_id")
+        patient_id = None if IS_VERCEL else form.get("patient_id")
         language = "English"  # Voice language is selected independently; extraction uses no translation provider.
 
         job_id = str(uuid.uuid4())
@@ -588,7 +588,7 @@ async def process_text_report(request: Request):
     try:
         form = await request.form()
         text = form.get("text")
-        patient_id = form.get("patient_id")
+        patient_id = None if IS_VERCEL else form.get("patient_id")
         language = "English"  # Voice language is selected independently; extraction uses no translation provider.
 
         if not text:

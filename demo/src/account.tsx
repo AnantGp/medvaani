@@ -5,6 +5,7 @@ import { Check } from './kit/parts/Check'
 import { Spinner } from './kit/parts/Spinner'
 import { copy, languages, type Language } from './account-copy'
 import './account.css'
+import { AccountDemo, demoLabel } from './account-demo/AccountDemo'
 
 type Account = { id: string; email: string }
 type Mode = 'signin' | 'signup'
@@ -15,6 +16,13 @@ const address = new URL(window.location.href)
 const requestedLanguage = address.searchParams.get('lang')
 const language: Language = languages.find(code => code === requestedLanguage) ?? 'en'
 const t = copy[language]
+const walkthrough = address.searchParams.has('demo')
+const enteredFromApp = address.searchParams.get('from') === 'app'
+const demoHref = `/account?demo=1&lang=${language}`
+
+function announceSessionChange() {
+  try { localStorage.setItem('medvaani-session-change', String(Date.now())) } catch {}
+}
 document.documentElement.lang = language
 
 async function request(action: 'session' | Mode | 'signout', credentials?: { email: string; password: string }): Promise<Session> {
@@ -78,6 +86,11 @@ function AccountPage() {
         setError(result.error ?? 'request_failed')
         return
       }
+      announceSessionChange()
+      if (enteredFromApp) {
+        window.location.replace('/')
+        return
+      }
       setAccount(result.account)
       setPassword('')
       setVisible(false)
@@ -99,6 +112,7 @@ function AccountPage() {
         setError(result.error)
         return
       }
+      announceSessionChange()
       setAccount(null)
       setEmail('')
       heading.current?.focus()
@@ -113,7 +127,7 @@ function AccountPage() {
   const disabled = availability !== 'available' || busy
   return (
     <main className="account-shell">
-      <a href="/" className="back-link"><ArrowLeft aria-hidden size={18} />{t.back}</a>
+      {account && <a href="/" className="back-link"><ArrowLeft aria-hidden size={18} />{t.back}</a>}
       <div className="account-layout">
         <div className="brand-panel">
           <img src={logo} width={1254} height={1254} alt="MedVaani" className="brand-logo" />
@@ -174,6 +188,7 @@ function AccountPage() {
                   {creating ? t.signIn : t.create}
                 </button>
               </div>
+              <a href={demoHref} className="account-demo-link">{demoLabel(language)}</a>
             </>
           )}
         </div>
@@ -182,4 +197,7 @@ function AccountPage() {
   )
 }
 
-createRoot(document.getElementById('root')!).render(<AccountPage />)
+if (walkthrough) document.title = 'MedVaani · ' + demoLabel(language)
+createRoot(document.getElementById('root')!).render(
+  walkthrough ? <AccountDemo language={language} logo={logo} /> : <AccountPage />,
+)

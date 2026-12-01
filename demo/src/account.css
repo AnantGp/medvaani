@@ -197,3 +197,5 @@ h1:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   .primary-button, .quiet-button { transition: none; }
 }
+
+.account-demo-link { display: inline-flex; min-height: 44px; align-items: center; font-weight: 650; text-underline-offset: 3px; }

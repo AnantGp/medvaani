@@ -3,7 +3,16 @@ import json
 import sqlite3
 import time
 import uuid
+from contextvars import ContextVar
 from pathlib import Path
+
+
+report_account = ContextVar('report_account', default=None)
+
+
+def cache_key(report_id):
+    account = report_account.get()
+    return f'{account}:{report_id}' if account else report_id
 
 
 class ReportState:
@@ -27,17 +36,18 @@ class ReportState:
         for key in ('report_access_token', 'revision_id', 'session_token'):
             report.pop(key, None)
         report['report_id'] = report_id
+        cache_id = cache_key(report_id)
         encoded = json.dumps(report, ensure_ascii=False)
         with self.connect() as db:
-            previous = db.execute('SELECT payload FROM voice_reports WHERE id=?', (report_id,)).fetchone()
+            previous = db.execute('SELECT payload FROM voice_reports WHERE id=?', (cache_id,)).fetchone()
             if previous and json.loads(previous[0]).get('parsed_data') != report.get('parsed_data'):
-                db.execute('DELETE FROM voice_history WHERE report_id=?', (report_id,))
-            db.execute('INSERT OR REPLACE INTO voice_reports VALUES (?,?,?)', (report_id, encoded, time.time()))
+                db.execute('DELETE FROM voice_history WHERE report_id=?', (cache_id,))
+            db.execute('INSERT OR REPLACE INTO voice_reports VALUES (?,?,?)', (cache_id, encoded, time.time()))
         return report
 
     def get(self, report_id):
         with self.connect() as db:
-            row = db.execute('SELECT payload FROM voice_reports WHERE id=?', (report_id,)).fetchone()
+            row = db.execute('SELECT payload FROM voice_reports WHERE id=?', (cache_key(report_id),)).fetchone()
         if not row:
             raise ValueError('Upload or restore your report before starting a conversation.')
         return json.loads(row[0])
@@ -45,10 +55,11 @@ class ReportState:
     def history(self, report_id, language):
         with self.connect() as db:
             rows = db.execute('SELECT role,content FROM voice_history WHERE report_id=? AND language=? ORDER BY id DESC LIMIT 8',
-                              (report_id, language)).fetchall()
+                              (cache_key(report_id), language)).fetchall()
         return [{'role': role, 'content': content} for role, content in reversed(rows)]
 
     def remember(self, report_id, language, question, answer):
+        report_id = cache_key(report_id)
         with self.connect() as db:
             db.executemany('INSERT INTO voice_history (report_id,language,role,content) VALUES (?,?,?,?)',
                            [(report_id, language, 'user', question), (report_id, language, 'assistant', json.dumps(answer, ensure_ascii=False))])

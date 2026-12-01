@@ -66,16 +66,15 @@ Recorded public voice-turn times including ASR, explanation and TTS: Hindi 3.36 
 
 ## Accounts
 
-The optional account page is at `/account`. Configure a PostgreSQL connection
+The required account page is at `/account`. Configure a PostgreSQL connection
 as a sensitive `DATABASE_URL` in the Vercel environment that should enable
 sign-in and account creation. Use a separate PostgreSQL database for preview.
 On first use the account API creates the `medvaani_accounts`,
 `medvaani_sessions`, and `medvaani_auth_attempts` tables. The connection
 role needs permission to create these tables in its default schema.
 
-Account creation stores an email and a password hash. The account establishes
-a browser session. Reports and medication check-ins still use their existing
-browser storage. The account flow has no email verification or password reset.
+Account creation stores an email and a password hash. The account establishes a browser session. The app and its APIs require a valid
+session. Reports and medication check-ins use account-specific browser storage. The account flow has no email verification or password reset.
 
 For local verification, use a disposable PostgreSQL database and run
 `MEDVAANI_ACCOUNT_TEST_DATABASE_URL=… PYTHONPATH=backend python -m pytest backend/test_accounts.py`.

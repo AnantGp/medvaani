@@ -15,3 +15,6 @@ flutter config --no-analytics
 cd flutter_app
 flutter pub get
 flutter build web --release --no-tree-shake-icons --no-wasm-dry-run --dart-define=API_BASE_URL=/api
+
+# The production entry page is served only after the API verifies a session.
+mv build/web/index.html ../backend/app_entry.html

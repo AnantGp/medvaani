@@ -23,10 +23,12 @@
       request.onsuccess = () => { result = request.result; };
     });
   }
+  const account = document.documentElement.dataset.medvaaniAccount;
+  const key = account ? 'report:' + account : 'report';
   window.medivaaniiReportStore = {
-    save: (payload, source) => transaction('readwrite', store => store.put({payload, source}, 'report')),
-    restore: () => transaction('readonly', store => store.get('report')),
-    clear: () => transaction('readwrite', store => store.delete('report')),
+    save: (payload, source) => transaction('readwrite', store => store.put({payload, source}, key)),
+    restore: () => transaction('readonly', store => store.get(key)),
+    clear: () => transaction('readwrite', store => store.delete(key)),
   };
 })();
 // Compare native WindowProxy identities here. Legacy dart:html cross-frame

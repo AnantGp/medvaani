@@ -18,7 +18,7 @@ export const copy: Record<Language, Copy> = {
     showPassword: 'Show password', hidePassword: 'Hide password', hint: 'Use at least 12 characters.',
     haveAccount: 'Already have an account?', newHere: 'New to MedVaani?', working: 'Please wait…',
     open: 'Open MedVaani', signOut: 'Sign out',
-    preview: 'Accounts are unavailable on this deployment. You can still use MedVaani as a guest.',
+    preview: 'Sign-in is temporarily unavailable. Please try again later.',
     errors: {
       invalid_email: 'Enter a valid email address.',
       invalid_password: 'Use a password between 12 and 128 characters.',
@@ -37,7 +37,7 @@ export const copy: Record<Language, Copy> = {
     showPassword: 'पासवर्ड दिखाएँ', hidePassword: 'पासवर्ड छिपाएँ', hint: 'कम से कम 12 अक्षर इस्तेमाल करें।',
     haveAccount: 'पहले से खाता है?', newHere: 'MedVaani पहली बार इस्तेमाल कर रहे हैं?', working: 'कृपया प्रतीक्षा करें…',
     open: 'MedVaani खोलें', signOut: 'साइन आउट करें',
-    preview: 'इस संस्करण में खाते उपलब्ध नहीं हैं। आप अतिथि के रूप में MedVaani इस्तेमाल कर सकते हैं।',
+    preview: 'साइन इन अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर कोशिश करें।',
     errors: {
       invalid_email: 'सही ईमेल पता डालें।',
       invalid_password: '12 से 128 अक्षरों का पासवर्ड चुनें।',
@@ -56,7 +56,7 @@ export const copy: Record<Language, Copy> = {
     showPassword: 'Mostrar contraseña', hidePassword: 'Ocultar contraseña', hint: 'Usa al menos 12 caracteres.',
     haveAccount: '¿Ya tienes una cuenta?', newHere: '¿Es tu primera vez en MedVaani?', working: 'Espera un momento…',
     open: 'Abrir MedVaani', signOut: 'Cerrar sesión',
-    preview: 'Las cuentas no están disponibles en esta versión. Puedes seguir usando MedVaani como invitado.',
+    preview: 'El inicio de sesión no está disponible por el momento. Inténtalo de nuevo más tarde.',
     errors: {
       invalid_email: 'Introduce un correo electrónico válido.',
       invalid_password: 'Usa una contraseña de entre 12 y 128 caracteres.',
@@ -75,7 +75,7 @@ export const copy: Record<Language, Copy> = {
     showPassword: '显示密码', hidePassword: '隐藏密码', hint: '请使用至少 12 个字符。',
     haveAccount: '已有账户？', newHere: '第一次使用 MedVaani？', working: '请稍候…',
     open: '打开 MedVaani', signOut: '退出登录',
-    preview: '此版本暂未开通账户功能。你仍可以访客身份使用 MedVaani。',
+    preview: '登录功能暂不可用，请稍后重试。',
     errors: {
       invalid_email: '请输入有效的电子邮箱地址。',
       invalid_password: '请使用 12 至 128 个字符的密码。',

@@ -94,6 +94,23 @@
         setTimeout(function () { el.remove(); }, 400);
       }
       window.addEventListener('flutter-first-frame', hide, { once: true });
+      var account = document.documentElement.dataset.medvaaniAccount;
+      if (account) {
+        async function checkSession() {
+          try {
+            var response = await fetch('/api/auth/session', { cache: 'no-store' });
+            if (response.ok && (await response.json()).account?.id === account) return;
+          } catch (_) {}
+          location.replace('/account?from=app');
+        }
+        window.addEventListener('pageshow', function (event) { if (event.persisted) checkSession(); });
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') checkSession();
+        });
+        window.addEventListener('storage', function (event) {
+          if (event.key === 'medvaani-session-change') checkSession();
+        });
+      }
     })();
   </script>
   <!--

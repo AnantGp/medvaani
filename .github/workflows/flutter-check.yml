@@ -125,6 +125,7 @@ jobs:
         run: pip install -r ../requirements.txt pytest reportlab
       - name: Extraction and account tests
         env:
+          PYTHONPATH: ..
           MEDVAANI_ACCOUNT_TEST_DATABASE_URL: postgresql://medvaani_test:medvaani_test@127.0.0.1:5432/medvaani_test
         run: python -m pytest -q test_digital_results.py test_report_quality.py test_lab_parsing.py test_ai_rows.py test_groq_provider.py test_accounts.py
 
