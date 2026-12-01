@@ -152,6 +152,16 @@
 .mv-signup-demo .fe-msg { font-size: 12px; }
 .mv-signup-demo .fe-lane { height: 18px; }
 .mv-signup-demo .fe-button { min-height: 42px; margin-top: 7px; }
-.fe.mv-signup-demo .ss-stage[data-layout='compact'] .fe-win { left: 0; width: 100%; height: 500px; }
+.fe-compact-page { height: 100%; border-radius: 14px; border: 1px solid #dbe4db; overflow: hidden; background: #fff; }
+.fe-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 25px;
+  border-bottom: 1px solid #dbe4db;
+  color: #142f32;
+  font-size: 13px;
+  font-weight: 650;
+}
 .fe.mv-signup-demo .ss-stage[data-layout='compact'] .fe-card { padding: 0; grid-template-columns: minmax(0, 1fr); }
 .mv-signup-demo .ss-stage[data-layout='compact'] .fe-form { padding: 25px; }

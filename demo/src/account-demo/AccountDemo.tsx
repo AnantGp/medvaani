@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, RotateCcw } from 'lucide-react'
+import { ArrowLeft, LockKeyhole, RotateCcw } from 'lucide-react'
 import type { Act } from '../kit/act'
 import { Field } from '../kit/controls/Field'
 import { States } from '../kit/motion/States'
@@ -77,8 +77,8 @@ export function AccountDemo({ language, logo }: { language: Language; logo: stri
           '--ss-control': '38px', '--ss-success': '#006a5e', '--ss-well': '#fbfaf5',
           '--ss-ink-4': '#819799', '--ss-text-strong': '#142f32',
         }}>
-        {(state, _rect, layout) => (
-          <Window title="MedVaani" lights="grey" className="fe-win">
+        {(state, _rect, layout) => {
+          const scene = (
             <div className="fe-card">
               {layout === 'wide' && <div className="fe-brand">
                 <img src={logo} width={154} height={154} alt="" />
@@ -111,8 +111,16 @@ export function AccountDemo({ language, logo }: { language: Language; logo: stri
                 </span>
               </div>
             </div>
-          </Window>
-        )}
+          )
+          return layout === 'wide'
+            ? <Window title="MedVaani" lights="grey" className="fe-win" toolbar={<LockKeyhole size={14} aria-hidden />}>
+                {scene}
+              </Window>
+            : <div className="fe-compact-page">
+                <div className="fe-mobile-brand"><LockKeyhole aria-hidden size={14} />MedVaani</div>
+                {scene}
+              </div>
+        }}
       </Stage>
     </div>
   </main>

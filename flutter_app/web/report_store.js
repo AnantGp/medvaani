@@ -23,7 +23,7 @@
       request.onsuccess = () => { result = request.result; };
     });
   }
-  const account = document.documentElement.dataset.medvaaniAccount;
+  const account = globalThis.document?.documentElement?.dataset?.medvaaniAccount;
   const key = account ? 'report:' + account : 'report';
   window.medivaaniiReportStore = {
     save: (payload, source) => transaction('readwrite', store => store.put({payload, source}, key)),
